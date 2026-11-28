@@ -1,4 +1,5 @@
-﻿namespace RoSharp.Enums
+﻿using RoSharp.API.Assets;
+
 {
     /// <summary>
     /// Indicates a community audit log type. Used in <see cref="API.Communities.Community.GetAuditLogsAsync"/>.
@@ -58,17 +59,17 @@
         /// <seealso cref="Claim"/>
         ChangeOwner,
 
-        // community Assets/Funds
+        // Group Assets/Funds
 
         /// <summary>
         /// A community place is added.
         /// </summary>
-        AddcommunityPlace,
+        AddGroupPlace,
 
         /// <summary>
         /// A community place is removed.
         /// </summary>
-        RemovecommunityPlace,
+        RemoveGroupPlace,
 
         /// <summary>
         /// A community item (such as a shirt) is created.
@@ -78,32 +79,37 @@
         /// <summary>
         /// A community asset (such as a model) is created.
         /// </summary>
-        CreatecommunityAsset,
+        CreateGroupAsset,
 
         /// <summary>
         /// A community developer product is created.
         /// </summary>
-        CreatecommunityDeveloperProduct,
+        CreateGroupDeveloperProduct,
 
         /// <summary>
-        /// A community Game Pass is created.
+        /// A community <see cref="GamePass"/> is created.
         /// </summary>
         CreateGamePass,
 
         /// <summary>
+        /// A community <see cref="Badge"/> is created.
+        /// </summary>
+        CreateBadge,
+
+        /// <summary>
         /// A community developer subscription is created.
         /// </summary>
-        CreatecommunityDeveloperSubscriptionProduct,
+        CreateGroupDeveloperSubscriptionProduct,
 
         /// <summary>
         /// A community asset (such as a model) is modified.
         /// </summary>
-        ConfigurecommunityAsset,
+        ConfigureGroupAsset,
 
         /// <summary>
         /// A community experience is modified.
         /// </summary>
-        ConfigurecommunityGame,
+        ConfigureGroupGame,
 
         /// <summary>
         /// A community badge is modified.
@@ -118,7 +124,7 @@
         /// <summary>
         /// A community asset is updated.
         /// </summary>
-        UpdatecommunityAsset,
+        UpdateGroupAsset,
 
         /// <summary>
         /// A community place is saved.
@@ -131,9 +137,9 @@
         PublishPlace,
 
         /// <summary>
-        /// community funds are spent.
+        /// Group funds are spent.
         /// </summary>
-        SpendcommunityFunds,
+        SpendGroupFunds,
 
         /// <summary>
         /// Currency amounts are adjusted by Roblox.
@@ -143,7 +149,7 @@
         /// <summary>
         /// A community asset's version has been reverted.
         /// </summary>
-        RevertcommunityAsset,
+        RevertGroupAsset,
 
         /// <summary>
         /// An ad for the community has been purchased.
@@ -162,9 +168,19 @@
         InviteToClan,
 
         /// <summary>
+        /// A user has been invited to the community's clan. No longer used in favor of <see cref="InviteToClan"/>.
+        /// </summary>
+        InvitetoClan,
+
+        /// <summary>
         /// A user has been kicked from the community's clan.
         /// </summary>
         KickFromClan,
+
+        /// <summary>
+        /// A user has been invited to the community's clan. No longer used in favor of <see cref="InviteToClan"/>.
+        /// </summary>
+        KickfromClan,
 
         /// <summary>
         /// A user's invite to the community's clan has been revoked.
@@ -240,6 +256,8 @@
         /// </summary>
         ChangeRank,
 
+        // Roles / Rolesets
+
         /// <summary>
         /// A member has been assigned a role.
         /// </summary>
@@ -249,5 +267,30 @@
         /// A member has been removed from a role.
         /// </summary>
         UnassignRole,
+
+        /// <summary>
+        /// A role was created.
+        /// </summary>
+        CreateRoleSet,
+
+        /// <summary>
+        /// A role was deleted.
+        /// </summary>
+        DeleteRoleSet,
+
+        /// <summary>
+        /// A role was updated.
+        /// </summary>
+        UpdateRolesetData,
+
+        /// <summary>
+        /// A role's rank was updated.
+        /// </summary>
+        UpdateRolesetRank,
+
+        /// <summary>
+        /// A role's permissions were updated.
+        /// </summary>
+        UpdateRoleSetPermissions,
     }
 }
