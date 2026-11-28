@@ -241,6 +241,5 @@
         DataStoresDeleter,
         WebhooksManager,
         AlertsManager,
-        ManageGroupGames,
     }
 }
