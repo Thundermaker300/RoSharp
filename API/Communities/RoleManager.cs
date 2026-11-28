@@ -249,7 +249,6 @@ namespace RoSharp.API.Communities
                     {
                         string group = permission.Name;
                         string permissionTitle = group.Replace("Group.", string.Empty);
-                        Console.WriteLine(permissionTitle + ",");
                         if (Enum.TryParse(permissionTitle, out GroupPermission permEnum) && (permission.Value.isGranted == true || permission.Value.isGrantedByParentScope == true))
                         {
                             perms.Add(permEnum);

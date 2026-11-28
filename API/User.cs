@@ -523,7 +523,6 @@ namespace RoSharp.API
             string rawData = await response.Content.ReadAsStringAsync();
             if (rawData.Contains("Invalid user"))
                 throw new ArgumentException("Invalid user.");
-            Console.WriteLine(rawData);
             dynamic data = JObject.Parse(rawData);
 
             List<Id<Asset>> list = [];
