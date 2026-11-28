@@ -37,7 +37,7 @@ namespace RoSharp.API.Communities
         public async Task RefreshAsync()
         {
             List<Role> list = [];
-            string rawData = await group.SendStringAsync(HttpMethod.Get, $"/v1/groups/{group.Id}/roles");
+            string rawData = await group.SendStringAsync(HttpMethod.Get, $"/v1/groups/{group.Id}/roles?includePrivate=true");
             dynamic data = JObject.Parse(rawData);
             foreach (dynamic rank in data.roles)
             {
@@ -46,7 +46,8 @@ namespace RoSharp.API.Communities
                     Convert.ToString(rank.name),
                     Convert.ToString(rank.description),
                     Convert.ToByte(rank.rank),
-                    Convert.ToUInt64(rank.memberCount)
+                    Convert.ToUInt64(rank.memberCount),
+                    Convert.ToBoolean(rank.isPrivate ?? false)
                 );
                 list.Add(role);
             }
@@ -79,17 +80,18 @@ namespace RoSharp.API.Communities
         /// <param name="name">The name of the role.</param>
         /// <param name="description">The private description of the role.</param>
         /// <param name="rank">The rank of the role.</param>
-        /// <param name="purchaseWithCommunityFunds">No longer in use as rolesets are free. Will be removed at a later date.</param> // TODO
+        /// <param name="isPrivate">Indicates whether or not the role will be private.</param>
         /// <returns>A task containing a <see cref="Role"/> representing the newly-created Role.</returns>
         /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
         /// <remarks>This method will call <see cref="RefreshAsync"/> upon completion, forcing <see cref="Roles"/> to be updated automatically. As of November 16th, 2024, roles cost R$25 to make. This method will bypass a confirmation prompt and purchase the role immediately. Use caution in order to not accidentally create roles and burn through money!</remarks>
-        public async Task<HttpResult<Role>> CreateRoleAsync(string name, string description, byte rank, bool purchaseWithCommunityFunds)
+        public async Task<HttpResult<Role>> CreateRoleAsync(string name, string description, byte rank, bool isPrivate = false)
         {
             var message = new HttpMessage(HttpMethod.Post, $"/v1/groups/{group.Id}/rolesets/create", new
             {
                 name = name,
                 description = description,
                 rank = rank,
+                isPrivate = isPrivate,
             })
             {
                 AuthType = AuthType.RobloSecurity,
@@ -190,6 +192,13 @@ namespace RoSharp.API.Communities
         /// </summary>
         public ulong MemberCount => memberCount;
 
+        private bool isPrivate;
+
+        /// <summary>
+        /// Gets whether or not the role is private.
+        /// </summary>
+        public bool IsPrivate => isPrivate;
+
         private bool canAccessPermissions;
 
         /// <summary>
@@ -206,7 +215,7 @@ namespace RoSharp.API.Communities
 
         private Role() { }
 
-        internal async static Task<Role> MakeNew(RoleManager manager, ulong id, string name, string description, byte rank, ulong memberCount)
+        internal async static Task<Role> MakeNew(RoleManager manager, ulong id, string name, string description, byte rank, ulong memberCount, bool isPrivate)
         {
             Role r = new()
             {
@@ -217,6 +226,7 @@ namespace RoSharp.API.Communities
                 description = description,
                 rank = rank,
                 memberCount = memberCount,
+                isPrivate = isPrivate,
                 canAccessPermissions = false
             };
 
