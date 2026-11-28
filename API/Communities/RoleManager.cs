@@ -224,7 +224,7 @@ namespace RoSharp.API.Communities
 
             if (manager.areConfigurationsAccessible)
             {
-                HttpMessage message = new HttpMessage(HttpMethod.Get, $"/v1/groups/{manager.group.Id}/roles/permissions")
+                HttpMessage message = new HttpMessage(HttpMethod.Get, $"/v2/groups/{manager.group.Id}/roles/{id}/permissions/groups/{manager.group.Id}")
                 {
                     AuthType = AuthType.RobloSecurity,
                     ApiName = "Community.GetRolePermissions",
@@ -235,23 +235,14 @@ namespace RoSharp.API.Communities
                 {
                     string rawData = await response.Content.ReadAsStringAsync();
                     dynamic data = JObject.Parse(rawData);
-                    foreach (dynamic group in data.data)
+                    foreach (dynamic permission in data.permissions)
                     {
-                        if (group.role.id == id)
+                        string group = permission.Name;
+                        string permissionTitle = group.Replace("Group.", string.Empty);
+                        Console.WriteLine(permissionTitle + ",");
+                        if (Enum.TryParse(permissionTitle, out GroupPermission permEnum) && (permission.Value.isGranted == true || permission.Value.isGrantedByParentScope == true))
                         {
-                            foreach (dynamic permGroup in group.permissions)
-                            {
-                                foreach (dynamic permission in permGroup.Value)
-                                {
-                                    if (permission.Value == true)
-                                    {
-                                        string permName = permission.Name;
-                                        if (Enum.TryParse(permName, true, out GroupPermission result))
-                                            perms.Add(result);
-                                    }
-                                }
-                            }
-                            break;
+                            perms.Add(permEnum);
                         }
                     }
                     r.canAccessPermissions = true;
