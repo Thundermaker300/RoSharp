@@ -1,5 +1,6 @@
 ﻿using RoSharp.API.Assets;
 
+namespace RoSharp.Enums
 {
     /// <summary>
     /// Indicates a community audit log type. Used in <see cref="API.Communities.Community.GetAuditLogsAsync"/>.
