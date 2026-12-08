@@ -403,12 +403,6 @@ namespace RoSharp.API
         /// </summary>
         public int Friends => friends;
 
-        /// <summary>
-        /// Gets the name of each Roblox bage this user has.
-        /// </summary>
-        [Obsolete("Roblox badges have been removed. This property will always return an empty list.")]
-        public ReadOnlyCollection<string> RobloxBadges => new List<string>(0).AsReadOnly();
-
         private bool isAdministrator = false;
 
         /// <summary>
