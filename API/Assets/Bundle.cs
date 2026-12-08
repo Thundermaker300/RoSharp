@@ -147,6 +147,7 @@ namespace RoSharp.API.Assets
                 AttachSession(session);
         }
 
+        /// <inheritdoc/>
         public static async Task<Bundle> FromId(ulong bundleId, Session? session = null, bool refresh = true)
         {
             if (RoPool<Bundle>.Contains(bundleId))

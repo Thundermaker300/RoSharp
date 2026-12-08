@@ -275,6 +275,14 @@ namespace RoSharp.API.Communities
             return new(await community.SendAsync(message));
         }
 
+        /// <summary>
+        /// Adds a role to a user.
+        /// </summary>
+        /// <param name="userId">The ID of the user.</param>
+        /// <param name="role">The role to add.</param>
+        /// <returns>A task that completes when the operation is finished.</returns>
+        /// <exception cref="InvalidOperationException">The provided role is not part of this group!</exception>
+        /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
         public async Task<HttpResult> AddRoleAsync(ulong userId, Role role)
         {
             if (role.roleManager.group.Id != community.Id)
@@ -283,12 +291,36 @@ namespace RoSharp.API.Communities
             return new(await AddRankAsyncInternal(userId, role.Id));
         }
 
+        /// <summary>
+        /// Adds a role to a user.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <param name="role">The role to add.</param>
+        /// <returns>A task that completes when the operation is finished.</returns>
+        /// <exception cref="InvalidOperationException">The provided role is not part of this group!</exception>
+        /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
         public async Task<HttpResult> AddRoleAsync(User user, Role role)
             => await AddRoleAsync(user.Id, role);
 
+        /// <summary>
+        /// Adds a role to a user.
+        /// </summary>
+        /// <param name="username">The username of the user.</param>
+        /// <param name="role">The role to add.</param>
+        /// <returns>A task that completes when the operation is finished.</returns>
+        /// <exception cref="InvalidOperationException">The provided role is not part of this group!</exception>
+        /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
         public async Task<HttpResult> AddRoleAsync(string username, Role role)
             => await AddRoleAsync(await UserUtility.GetUserIdAsync(username, community.session), role);
 
+        /// <summary>
+        /// Removes a role from a user.
+        /// </summary>
+        /// <param name="userId">The ID of the user.</param>
+        /// <param name="role">The role to remove.</param>
+        /// <returns>A task that completes when the operation is finished.</returns>
+        /// <exception cref="InvalidOperationException">The provided role is not part of this group!</exception>
+        /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
         public async Task<HttpResult> RemoveRoleAsync(ulong userId, Role role)
         {
             if (role.roleManager.group.Id != community.Id)
@@ -297,9 +329,25 @@ namespace RoSharp.API.Communities
             return new(await RemoveRankAsyncInternal(userId, role.Id));
         }
 
+        /// <summary>
+        /// Removes a role from a user.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <param name="role">The role to remove.</param>
+        /// <returns>A task that completes when the operation is finished.</returns>
+        /// <exception cref="InvalidOperationException">The provided role is not part of this group!</exception>
+        /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
         public async Task<HttpResult> RemoveRoleAsync(User user, Role role)
             => await RemoveRoleAsync(user.Id, role);
 
+        /// <summary>
+        /// Removes a role from a user.
+        /// </summary>
+        /// <param name="username">The username of the user.</param>
+        /// <param name="role">The role to remove.</param>
+        /// <returns>A task that completes when the operation is finished.</returns>
+        /// <exception cref="InvalidOperationException">The provided role is not part of this group!</exception>
+        /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
         public async Task<HttpResult> RemoveRoleAsync(string username, Role role)
             => await RemoveRoleAsync(await UserUtility.GetUserIdAsync(username, community.session), role);
 
