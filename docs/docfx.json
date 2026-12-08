@@ -39,7 +39,8 @@
     "globalMetadata": {
       "_appName": "RoSharp",
       "_appTitle": "RoSharp Documentation",
-      "_appLogoPath": "",
+      "_appLogoPath": "images/RobloxCSTopbar.png",
+      "_appFaviconPath": "images/RobloxCS.ico",
       "_enableSearch": true,
       "pdf": true
     }
