@@ -32,7 +32,7 @@ Below are some of the following features that are available in RoSharp:
 * Much more!
 
 ## Samples
-For all samples and documentation see the [wiki](https://github.com/Thundermaker300/RoSharp/wiki).
+For all samples and documentation see the [wiki](https://thundermaker300.github.io/RoSharp/).
 ### Login with .ROBLOSECURITY
 ```cs
 using RoSharp;
