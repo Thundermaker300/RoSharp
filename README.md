@@ -55,7 +55,9 @@ using RoSharp;
 string apiKey = "API_KEY_HERE";
 
 Session session = new Session();
-session.SetAPIKey(apiKey); // Does not need awaited as there's no async operation, it just sets the API key internally.
+await session.LoginWithAPIKeyAsync(apiKey);
+
+// Please note that only certain API are available with API Keys at this time. More support soon.
 ```
 
 ### Get User Information
@@ -64,6 +66,7 @@ using RoSharp;
 using RoSharp.API;
 
 // Authentication is optional for this example and the session does not need to be provided. However, not all information is available to an unauthorized viewer.
+// Eg. Roblox Plus status is only available to authenticated users.
 
 User user = await User.FromId(USER_ID_HERE, SESSION_HERE);
 // OR
@@ -94,7 +97,7 @@ if (userRole != null)
 
 // Add a role to a user
 // Must access the role manager to get all the roles in the group.
-RoleManager roleManager = await group.GetRoleManagerAsync();
+RoleManager roleManager = await community.GetRoleManagerAsync();
 Role? role = roleManager.GetRole(ROLE_NAME);
 if (role != null)
 {
@@ -102,6 +105,9 @@ if (role != null)
     // Other method to remove role: RemoveRoleAsync
 }
 ```
+
+## Documentation
+TBA.
 
 ## Credits
 * [Robloxdotnet](https://github.com/Loravis/Robloxdotnet) by [Loravis](https://github.com/Loravis) -- Original inspiration for RoSharp, various inspirations taken from this project.
