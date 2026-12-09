@@ -417,5 +417,20 @@
         /// Currently unknown.
         /// </summary>
         TextDocument = 93,
+
+        /// <summary>
+        /// Represents an animated image, a sequence of image frames grouped into clips that an AnimationPlayer can play.
+        /// </summary>
+        AnimatedImage = 95,
+
+        /// <summary>
+        /// Currently unknown.
+        /// </summary>
+        ComputeFunction = 96,
+
+        /// <summary>
+        /// Represents a spawn effect.
+        /// </summary>
+        SpawnEffect = 97,
     }
 }
