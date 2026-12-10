@@ -1,7 +1,7 @@
 > [!NOTE]
 > The code samples provided in this document (and other documents going forward) will be using standard .ROBLOSECURITY-based authentication. Documentation using Cloud API keys will be released at a future date.
 
-# Authentication - Sessions
+# Authentication
 This article goes over the authentication functionality of the RoSharp framework using **Sessions**. This article was last updated on the Version 2.0.0 release.
 
 In RoSharp, a `Session` represents a form of authentication to the Roblox Web API. This can be either with a .ROBLOSECURITY token (which is the default behavior), or an Open Cloud Authentication key. Some API can be used without a session, but most of the API in the framework suggests or requires a session.
