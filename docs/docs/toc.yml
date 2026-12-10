@@ -1,7 +1,9 @@
 - name: Introduction
-  href: introduction.md
-  href: authentication.md
+- href: introduction.md
+- href: authentication.md
+
 - name: Essential Information
-  href: refreshables.md
+- href: refreshables.md
+
 - name: Classes
-  href: users.md
+- href: users.md
