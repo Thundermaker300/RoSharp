@@ -1,4 +1,7 @@
 - name: Introduction
   href: introduction.md
-- name: Getting Started
-  href: getting-started.md
+  href: authentication.md
+- name: Essential Information
+  href: refreshables.md
+- name: Classes
+  href: users.md
