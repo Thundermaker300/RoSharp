@@ -99,14 +99,14 @@ namespace RoSharp.API.Communities
         }
 
         /// <summary>
-        /// Gets a <see cref="PageResponse{T}"/> containing IDs of users that are currently banned from the community.
+        /// Gets a <see cref="PageResponse{T}"/> containing <see cref="BannedUser"/> structs representing users that are currently banned from the community.
         /// </summary>
         /// <param name="limit">The limit of users to return.</param>
         /// <param name="sortOrder">The sort order.</param>
         /// <param name="cursor">The cursor for the next page. Obtained by calling this API previously.</param>
-        /// <returns>A task containing a <see cref="PageResponse{T}"/> of <see cref="Id{T}"/> upon completion.</returns>
+        /// <returns>A task containing a <see cref="PageResponse{T}"/> of <see cref="BannedUser"/> upon completion.</returns>
         /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
-        public async Task<HttpResult<PageResponse<Id<User>>>> GetBannedMembersAsync(FixedLimit limit = FixedLimit.Limit100, RequestSortOrder sortOrder = RequestSortOrder.Asc, string? cursor = null)
+        public async Task<HttpResult<PageResponse<BannedUser>>> GetBannedMembersAsync(FixedLimit limit = FixedLimit.Limit100, RequestSortOrder sortOrder = RequestSortOrder.Asc, string? cursor = null)
         {
             string url = $"/v1/groups/{community.Id}/bans?limit={limit.Limit()}&sortOrder={sortOrder}";
             if (cursor != null)
@@ -118,7 +118,7 @@ namespace RoSharp.API.Communities
                 ApiName = nameof(GetBannedMembersAsync)
             };
 
-            var list = new List<Id<User>>();
+            var list = new List<BannedUser>();
             string? nextPage;
             string? previousPage;
             HttpResponseMessage response = await community.SendAsync(message);
@@ -126,8 +126,15 @@ namespace RoSharp.API.Communities
             dynamic data = JObject.Parse(await response.Content.ReadAsStringAsync());
             foreach (dynamic user in data.data)
             {
-                ulong userId = Convert.ToUInt64(user.user.userId);
-                list.Add(new Id<User>(userId, community.session));
+                ulong banned = Convert.ToUInt64(user.user.userId);
+                ulong banner = Convert.ToUInt64(user.actingUser.user.userId);
+                DateTime time = user.created;
+                list.Add(new BannedUser()
+                {
+                    Banned = new Id<User>(banned, community.session),
+                    Actor = new Id<User>(banner, community.session),
+                    Created = time,
+                });
             }
             nextPage = data.nextPageCursor;
             previousPage = data.previousPageCursor;
