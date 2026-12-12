@@ -668,6 +668,7 @@ namespace RoSharp.API.Communities
         /// <returns>A task containing a <see cref="PageResponse{T}"/> of <see cref="CommunityPost"/> upon completion.</returns>
         /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions to see the community wall.</exception>
         /// <remarks>This API method does not cache and will make a request each time it is called.</remarks>
+        [Obsolete("Community walls have been removed. This request will always fail.")]
         public async Task<HttpResult<PageResponse<CommunityPost>>> GetPostsAsync(FixedLimit limit = FixedLimit.Limit100, RequestSortOrder sortOrder = RequestSortOrder.Desc, string? cursor = null)
         {
             string url = $"/v2/groups/{Id}/wall/posts?limit={limit.Limit()}&sortOrder={sortOrder}";
@@ -711,6 +712,7 @@ namespace RoSharp.API.Communities
         /// <param name="userId">The user Id of the posts to delete.</param>
         /// <returns>A task that completes when the operation is finished.</returns>
         /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
+        [Obsolete("Community walls have been removed. This request will always fail.")]
         public async Task<HttpResult> DeletePostsFromMemberAsync(ulong userId)
         {
             var message = new HttpMessage(HttpMethod.Delete, $"/v1/groups/{Id}/wall/users/{userId}/posts")
@@ -728,6 +730,7 @@ namespace RoSharp.API.Communities
         /// <param name="user">The user whose posts to delete.</param>
         /// <returns>A task that completes when the operation is finished.</returns>
         /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
+        [Obsolete("Community walls have been removed. This request will always fail.")]
         public async Task DeletePostsFromMemberAsync(User user)
             => await DeletePostsFromMemberAsync(user.Id);
 
@@ -737,6 +740,7 @@ namespace RoSharp.API.Communities
         /// <param name="username">The user name of the posts to delete.</param>
         /// <returns>A task that completes when the operation is finished.</returns>
         /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
+        [Obsolete("Community walls have been removed. This request will always fail.")]
         public async Task<HttpResult> DeletePostsFromMemberAsync(string username)
             => new(await DeletePostsFromMemberAsync(await UserUtility.GetUserIdAsync(username)));
 
@@ -746,6 +750,7 @@ namespace RoSharp.API.Communities
         /// <param name="postId">The post Id to delete. Can be obtained from <see cref="GetPostsAsync(FixedLimit, RequestSortOrder, string?)"/>.</param>
         /// <returns>A task that completes when the operation is finished.</returns>
         /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
+        [Obsolete("Community walls have been removed. This request will always fail.")]
         public async Task<HttpResult> DeletePostAsync(ulong postId)
         {
             var message = new HttpMessage(HttpMethod.Delete, $"/v1/groups/{Id}/wall/posts/{postId}")
@@ -763,6 +768,7 @@ namespace RoSharp.API.Communities
         /// <param name="post">The post to delete. Can be obtained from <see cref="GetPostsAsync(FixedLimit, RequestSortOrder, string?)"/>.</param>
         /// <returns>A task that completes when the operation is finished.</returns>
         /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
+        [Obsolete("Community walls have been removed. This request will always fail.")]
         public async Task<HttpResult> DeletePostAsync(CommunityPost post)
             => new(await DeletePostAsync(post.PostId));
 

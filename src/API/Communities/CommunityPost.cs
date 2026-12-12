@@ -3,6 +3,7 @@
     /// <summary>
     /// Represents a community post.
     /// </summary>
+    [Obsolete("Community walls have been removed. This struct is no longer used.")]
     public struct CommunityPost
     {
         internal Community group;
