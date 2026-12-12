@@ -23,7 +23,7 @@ namespace RoSharp.Enums
         Social,
 
         /// <summary>
-        /// Expand social features to 13+ & more
+        /// Expand social features to 13+ and more
         /// </summary>
         Professional,
     }
