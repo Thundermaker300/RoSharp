@@ -15,6 +15,7 @@ namespace RoSharp.API.Assets.Experiences
     /// An API class that holds experience analytics-related API.
     /// </summary>
     /// <remarks>Please note: Although this API member can be accessed for any experience, most properties will be unavailable and most methods will throw a <see cref="RobloxAPIException"/> if the authenticated user does not have access to an experience's analytics data.</remarks>
+    /// <seealso cref="Experience.Statistics"/>
     public class DeveloperStats : IRefreshable
     {
         private Experience experience;

@@ -18,9 +18,7 @@ namespace RoSharp.API.Assets
     /// <summary>
     /// A class that represents a Roblox asset.
     /// </summary>
-    /// <remarks>This class consists of every Roblox item type except for Bundles and Badges. See their respective types. Places can be made through this API but will have much less data as opposed to <see cref="Experiences.Experience"/> and <see cref="Experiences.Place"/> classes.</remarks>
-    /// <seealso cref="Badge"/>
-    /// <seealso cref="Experiences.Experience"/>
+    /// <remarks>This class consists of every Roblox item type except for <see cref="Bundle"/>s, <see cref="Badge"/>s, and <see cref="GamePass"/>es. Places can be made through this API but will have much less data as opposed to <see cref="Experiences.Experience"/> and <see cref="Experiences.Place"/> classes.</remarks>
     /// <seealso cref="FromId(ulong, Session, bool)"/>
     public class Asset : APIMain, IRefreshable, IIdApi<Asset>, IFavorites
     {
