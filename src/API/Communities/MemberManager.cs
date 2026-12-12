@@ -445,6 +445,15 @@ namespace RoSharp.API.Communities
         public async Task<HttpResult> UnbanMemberAsync(User user)
             => await UnbanMemberAsync(user.Id);
 
+        /// <summary>
+        /// Unbans a previously-banned user from the community.
+        /// </summary>
+        /// <param name="user">The user to unban.</param>
+        /// <returns>A task that completes when the operation is finished.</returns>
+        /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
+        public async Task<HttpResult> UnbanMemberAsync(BannedUser user)
+            => await UnbanMemberAsync(user.Banned.UniqueId);
+
         /// <inheritdoc/>
         public override string ToString()
         {
