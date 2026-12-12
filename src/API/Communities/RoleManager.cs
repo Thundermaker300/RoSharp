@@ -12,7 +12,7 @@ using System.Net.Http.Json;
 namespace RoSharp.API.Communities
 {
     /// <summary>
-    /// Class used for managing roles in a community.
+    /// Class used for managing roles in a <see cref="Community"/>. Can be accessed by calling <see cref="Community.GetMemberManagerAsync"/>.
     /// </summary>
     public class RoleManager : IRefreshable
     {
@@ -83,7 +83,7 @@ namespace RoSharp.API.Communities
         /// <param name="isPrivate">Indicates whether or not the role will be private.</param>
         /// <returns>A task containing a <see cref="Role"/> representing the newly-created Role.</returns>
         /// <exception cref="RobloxAPIException">Roblox API failure or lack of permissions.</exception>
-        /// <remarks>This method will call <see cref="RefreshAsync"/> upon completion, forcing <see cref="Roles"/> to be updated automatically. As of November 16th, 2024, roles cost R$25 to make. This method will bypass a confirmation prompt and purchase the role immediately. Use caution in order to not accidentally create roles and burn through money!</remarks>
+        /// <remarks>This method will call <see cref="RefreshAsync"/> upon completion, forcing <see cref="Roles"/> to be updated automatically.</remarks>
         public async Task<HttpResult<Role>> CreateRoleAsync(string name, string description, byte rank, bool isPrivate = false)
         {
             var message = new HttpMessage(HttpMethod.Post, $"/v1/groups/{group.Id}/rolesets/create", new

@@ -11,7 +11,7 @@ using System.Diagnostics;
 namespace RoSharp.API.Communities
 {
     /// <summary>
-    /// Class used for managing members of a community.
+    /// Class used for managing members of a <see cref="Community"/>. Can be accessed by calling <see cref="Community.GetMemberManagerAsync"/>.
     /// </summary>
     public class MemberManager
     {
