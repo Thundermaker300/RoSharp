@@ -89,6 +89,13 @@ namespace RoSharp.API.Communities
         /// </summary>
         public bool IsLocked => isLocked;
 
+        private CommunityTier tier;
+
+        /// <summary>
+        /// Gets the community's current tier level.
+        /// </summary>
+        public CommunityTier Tier => tier;
+
         private bool isPending;
         private bool isMember;
         private bool isPrimary;
@@ -247,6 +254,12 @@ namespace RoSharp.API.Communities
                 isLocked = true;
             else
                 isLocked = false;
+
+            if (data.communityTier != null && data.communityTier.currentTier != null)
+            {
+                int tierLevel = data.communityTier.currentTier;
+                tier = (CommunityTier)tierLevel;
+            }
 
             HttpMessage currencyMessage = new(HttpMethod.Get, $"/v1/groups/{Id}/currency")
             {
