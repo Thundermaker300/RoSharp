@@ -799,6 +799,7 @@ namespace RoSharp.API.Communities
                 areGroupGamesVisible = options.GamesVisible,
                 areEnemiesAllowed = options.EnemyDeclarations,
                 areGroupFundsVisible = options.FundsVisible,
+                isMemberListVisibleToPublic = options.MemberListVisible,
                 accountTenureRequirement = options.MinimumAge.HasValue ? options.MinimumAge.Value.ToString() : null,
                 verificationLevel = options.VerificationLevel.HasValue ? options.VerificationLevel.Value.ToString() : null,
                 slowmode = options.SlowMode.HasValue ? (object)Convert.ToInt32(options.SlowMode.Value) : null,
@@ -1062,6 +1063,11 @@ namespace RoSharp.API.Communities
         /// Gets and sets whether or not community funds are publicly visible.
         /// </summary>
         public bool? FundsVisible { get; set; }
+
+        /// <summary>
+        /// Gets and sets whether or not the member list is visible to the public.
+        /// </summary>
+        public bool? MemberListVisible { get; set; }
 
         /// <summary>
         /// Gets and sets whether or not community experiences are publicly visible.
