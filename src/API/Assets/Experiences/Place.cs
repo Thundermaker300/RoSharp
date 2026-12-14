@@ -7,6 +7,7 @@ using RoSharp.Extensions;
 using RoSharp.Http;
 using RoSharp.Interfaces;
 using RoSharp.Structures;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace RoSharp.API.Assets.Experiences
 {
@@ -135,6 +136,30 @@ namespace RoSharp.API.Assets.Experiences
             }
 
             return new(response, new(list, nextPage, previousPage));
+        }
+
+        /// <summary>
+        /// Gets a <see cref="GameServer"/> by the server's job id. Can be <see langword="null"/> if an invalid job id is provided.
+        /// </summary>
+        /// <param name="jobId">The unique JobId of the server.</param>
+        /// <returns>The <see cref="GameServer"/> or <see langword="null"/>.</returns>
+        /// <remarks>The following API members are not available on the returned <see cref="GameServer"/>: <see cref="GameServer.Playing"/>, <see cref="GameServer.MaxPlayers"/>, <see cref="GameServer.AveragePing"/>, <see cref="GameServer.AverageFps"/>.</remarks>
+        public async Task<GameServer?> GetServerAsync(string jobId)
+        {
+            try
+            {
+                GameServer server = new()
+                {
+                    ServerId = jobId,
+                    place = this,
+                };
+                await server.GetJoinScriptData();
+                return server;
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         /// <summary>
