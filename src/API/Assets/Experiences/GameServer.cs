@@ -1,4 +1,5 @@
-﻿using RoSharp.Enums;
+﻿using Newtonsoft.Json.Linq;
+using RoSharp.Enums;
 using RoSharp.Http;
 using RoSharp.Structures;
 
@@ -7,9 +8,9 @@ namespace RoSharp.API.Assets.Experiences
     /// <summary>
     /// Represents a live game server.
     /// </summary>
-    public readonly struct GameServer
+    public class GameServer
     {
-        internal readonly Place place { get; init; }
+        internal Place place { get; init; }
 
         /// <summary>
         /// Gets the <see cref="Experiences.Place"/> this server is connected to.
@@ -46,6 +47,33 @@ namespace RoSharp.API.Assets.Experiences
         /// </summary>
         public string JoinUrl => $"https://www.roblox.com/games/{place.Id}/game?placeId={place.Id}&jobId={ServerId}";
 
+        // JOB SCRIPT API
+
+        /// <summary>
+        /// Gets the IP of the physical server.
+        /// </summary>
+        public string ServerIp { get; private set; }
+
+        /// <summary>
+        /// Gets the Port being used on the physical server for this game server.
+        /// </summary>
+        public ushort ServerPort { get; private set; }
+
+        /// <summary>
+        /// Gets the data center ID of the server.
+        /// </summary>
+        public int DataCenterId { get; private set; }
+
+        /// <summary>
+        /// Gets the country location of the server.
+        /// </summary>
+        public string ServerCountry { get; private set; }
+
+        /// <summary>
+        /// Gets the version of the place this server is running on.
+        /// </summary>
+        public int PlaceVersion { get; private set; }
+
         /// <summary>
         /// Shuts down this server.
         /// </summary>
@@ -63,6 +91,28 @@ namespace RoSharp.API.Assets.Experiences
             };
 
             return new(await place.SendAsync(message, Constants.URL("apis")));
+        }
+
+        internal async Task GetJoinScriptData()
+        {
+            HttpMessage message = new(HttpMethod.Post, $"/v1/join-game-instance", new
+            {
+                placeId = place.Id,
+                gameId = ServerId,
+            })
+            {
+                AuthType = AuthType.RobloSecurity,
+                ApiName = nameof(GetJoinScriptData),
+            };
+
+            var response = await place.SendAsync(message, Constants.URL("gamejoin"));
+            dynamic data = JObject.Parse(await response.Content.ReadAsStringAsync());
+
+            ServerIp = data.joinScript.MachineAddress;
+            ServerPort = Convert.ToUInt16(data.joinScript.ServerPort);
+            DataCenterId = Convert.ToInt32(data.joinScript.DataCenterId);
+            ServerCountry = data.joinScript.CountryCode;
+            PlaceVersion = Convert.ToInt32(data.joinScript.PlaceVersion);
         }
 
         /// <inheritdoc/>

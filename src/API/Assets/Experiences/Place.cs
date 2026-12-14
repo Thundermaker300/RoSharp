@@ -130,6 +130,7 @@ namespace RoSharp.API.Assets.Experiences
 
                     place = this,
                 };
+                await server.GetJoinScriptData();
                 list.Add(server);
             }
 
