@@ -144,7 +144,7 @@ namespace RoSharp.API.Assets.Experiences
         /// <param name="jobId">The unique JobId of the server.</param>
         /// <returns>The <see cref="GameServer"/> or <see langword="null"/>.</returns>
         /// <remarks>The following API members are not available on the returned <see cref="GameServer"/>: <see cref="GameServer.Playing"/>, <see cref="GameServer.MaxPlayers"/>, <see cref="GameServer.AveragePing"/>, <see cref="GameServer.AverageFps"/>.</remarks>
-        public async Task<GameServer?> GetServerAsync(string jobId)
+        public async Task<GameServer?> GetGameServerAsync(string jobId)
         {
             try
             {
