@@ -738,6 +738,32 @@ namespace RoSharp.API
         }
 
         /// <summary>
+        /// Gets the <see cref="GameServer"/> this user is currently connected to, if they are in-game and their status is visible.
+        /// </summary>
+        /// <returns>A task that can contain a <see cref="GameServer"/> upon completion.</returns>
+        /// <remarks>The following API members are not available on the returned <see cref="GameServer"/>: <see cref="GameServer.Playing"/>, <see cref="GameServer.MaxPlayers"/>, <see cref="GameServer.AveragePing"/>, <see cref="GameServer.AverageFps"/>.</remarks>
+        public async Task<HttpResult<GameServer?>> GetGameServerAsync()
+        {
+            HttpMessage message = new(HttpMethod.Post, $"/v1/play-with-user", new
+            {
+                userIdToFollow = Id,
+            });
+            var response = await SendAsync(message, Constants.URL("gamejoin"));
+            dynamic data = JObject.Parse(await response.Content.ReadAsStringAsync());
+
+            if (data.status != 2)
+                return new(response, null);
+
+            GameServer server = new()
+            {
+                ServerId = data.jobId,
+                place = await Place.FromId(Convert.ToUInt64(data.joinScript.PlaceId))
+            };
+            await server.GetJoinScriptData();
+            return new(response, server);
+        }
+
+        /// <summary>
         /// Gets whether or not this user owns the asset with the given Id.
         /// </summary>
         /// <param name="assetId">The asset Id.</param>
