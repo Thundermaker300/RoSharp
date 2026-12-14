@@ -75,6 +75,11 @@ namespace RoSharp.API.Assets.Experiences
         public int PlaceVersion { get; private set; }
 
         /// <summary>
+        /// Gets how long of a queue this server has.
+        /// </summary>
+        public int Queue { get; private set; }
+
+        /// <summary>
         /// Shuts down this server.
         /// </summary>
         /// <returns>A task that completes when the operation is finished.</returns>
@@ -113,6 +118,7 @@ namespace RoSharp.API.Assets.Experiences
             DataCenterId = Convert.ToInt32(data.joinScript.DataCenterId);
             ServerCountry = data.joinScript.CountryCode;
             PlaceVersion = Convert.ToInt32(data.joinScript.PlaceVersion);
+            Queue = Convert.ToInt32(data.queuePosition);
         }
 
         /// <inheritdoc/>
