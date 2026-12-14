@@ -9,5 +9,10 @@
         /// Gets or sets a proxy URL to use that will replace 'roblox.com', or <see langword="null"/> to use no proxy. Defaults to <see langword="null"/>.
         /// </summary>
         public string? ProxyUrl { get; set; } = null;
+
+        /// <summary>
+        /// Gets or sets the User-Agent string for requests. If not provided, will default to RoSharp's User-Agent.
+        /// </summary>
+        public string? UserAgent { get; set; } = null;
     }
 }

@@ -82,6 +82,8 @@ namespace RoSharp.Http
             if (!string.IsNullOrWhiteSpace(session?.APIKey))
                 messageToSend.Headers.Add("x-api-key", session.APIKey);
 
+            client.DefaultRequestHeaders.Add("User-Agent", session?.Options?.UserAgent ?? $"Roblox/WinInet RoSharp/1.0.0");
+
             HttpResponseMessage resp = await client.SendAsync(messageToSend);
             RoUtility.LogHTTP(session, message, resp, !message.EnableRetrying);
             Return(client);
