@@ -12,6 +12,11 @@ namespace RoSharp.API.Assets.Experiences
         internal readonly Place place { get; init; }
 
         /// <summary>
+        /// Gets the <see cref="Experiences.Place"/> this server is connected to.
+        /// </summary>
+        public Place Place => place;
+
+        /// <summary>
         /// The unique Id of the server.
         /// </summary>
         public string ServerId { get; init; }
