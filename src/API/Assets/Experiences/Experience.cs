@@ -491,6 +491,7 @@ namespace RoSharp.API.Assets.Experiences
         /// <summary>
         /// Gets a read-only collection of defined descriptors that contribute to this experience's <see cref="MinimumAge"/>.
         /// </summary>
+        [Obsolete("Data is no longer available from Roblox following the new rating system.")]
         public ReadOnlyCollection<ExperienceDescriptor> ExperienceDescriptors => experienceDescriptors;
 
         private ReadOnlyCollection<string> restrictedCountries
@@ -499,6 +500,8 @@ namespace RoSharp.API.Assets.Experiences
         /// <summary>
         /// Gets a read-only collection of countries by two-digit country code that can not play this experience due to compliance issues.
         /// </summary>
+
+        [Obsolete("Data is no longer available from Roblox following the new rating system.")]
         public ReadOnlyCollection<string> RestrictedCountries => restrictedCountries;
 
         private async Task UpdateExperienceGuidelinesDataAsync()
@@ -514,14 +517,14 @@ namespace RoSharp.API.Assets.Experiences
                 universeId = UniverseId.ToString()
             };
 
-            string rawData = await SendStringAsync(HttpMethod.Post, "/experience-guidelines-service/v1beta1/detailed-guidelines", Constants.URL("apis"), body);
+            string rawData = await SendStringAsync(HttpMethod.Post, "/experience-guidelines-api/experience-guidelines/get-age-recommendation", Constants.URL("apis"), body);
             dynamic dataTopScope = JObject.Parse(rawData);
             dynamic data = dataTopScope.ageRecommendationDetails;
 
-            if (data.ageRecommendationSummary.ageRecommendation != null)
+            if (data.summary != null && data.summary.ageRecommendation != null)
             {
-                minimumAge = data.ageRecommendationSummary.ageRecommendation.minimumAge;
-                string displayName = data.ageRecommendationSummary.ageRecommendation.displayName;
+                minimumAge = data.summary.ageRecommendation.minimumAge;
+                string displayName = data.summary.ageRecommendation.displayName;
                 maturityLevel = Enum.Parse<ExperienceMaturityLevel>(displayName.Replace(" ", string.Empty));
             }
             else
@@ -530,6 +533,7 @@ namespace RoSharp.API.Assets.Experiences
                 minimumAge = 0;
             }
 
+            /*
             List<ExperienceDescriptor> list = [];
             if (data.experienceDescriptorUsages != null && data.experienceDescriptorUsages.items != null && data.experienceDescriptorUsages.items.Count != 0)
             {
@@ -578,7 +582,7 @@ namespace RoSharp.API.Assets.Experiences
                     countryList.Add(Convert.ToString(item.countryCode));
                 }
             }
-            restrictedCountries = countryList.AsReadOnly();
+            restrictedCountries = countryList.AsReadOnly();*/
         }
 
         private int? upvotes;
