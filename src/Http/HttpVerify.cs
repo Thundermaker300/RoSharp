@@ -43,7 +43,11 @@ namespace RoSharp.Http
             {
                 dynamic data = JObject.Parse(body);
                 if (data.errors != null)
-                    userMessage = data.errors[0].message ?? data.errors[0].userFacingMessage ?? message.ReasonPhrase;
+                    userMessage = data.errors[0].message ?? data.errors[0].userFacingMessage;
+                if (data.message != null)
+                    userMessage = data.message;
+
+                userMessage ??= message.ReasonPhrase;
             }
             catch { }
 
